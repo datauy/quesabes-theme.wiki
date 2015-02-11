@@ -9,3 +9,8 @@ Two relevant scripts:
         $ script/mailin < /Users/David/Desktop/mail.txt
  
     This will most probably fail because the processing includes sending an email message saying "Response received", which may very well not work in dev because the mail server is misconfigured or not found. At least that's what happened to me, but it didn't matter, because **the message still gets processed**.
+
+    However the mutt-related error may make it impossible to see any other error in the code, in which case you may want to edit `mailin` to do:
+
+        # /usr/bin/mutt -s "$SUBJ" -a "$OUTPUT" "$INPUT" -- "$OPTION_CONTACT_EMAIL" <<<"$BODY"
+        cat $OUTPUT
