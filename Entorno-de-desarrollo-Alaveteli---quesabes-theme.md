@@ -9,6 +9,7 @@ git clone git@github.com:mysociety/alaveteli.git
 cd alaveteli
 vagrant up
 ```
+Esto fue una solución temporal mientras actualizamos el código de datauy/alaveteli a lo último.
 
 Teniendo Vagrant instalado, esperé que se instale y configure la máquina virtual con Vagrant. Una vez listo eso, entré a la máquina con `vagrant ssh` e instalé RVM:
 
