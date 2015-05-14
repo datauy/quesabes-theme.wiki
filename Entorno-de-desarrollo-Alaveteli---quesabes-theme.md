@@ -1,0 +1,66 @@
+Para hacer andar Alaveteli con este tema en local hice lo siguiente:
+
+## Instalar Alaveteli con Vagrant
+Cloné Alaveteli desde el original:  
+https://github.com/mysociety/alaveteli
+
+```
+git clone git@github.com:mysociety/alaveteli.git
+cd alaveteli
+vagrant up
+```
+
+Teniendo Vagrant instalado, esperé que se instale y configure la máquina virtual con Vagrant. Una vez listo eso, entré a la máquina con `vagrant ssh` e instalé RVM:
+
+```
+\curl -L https://get.rvm.io | 
+  bash -s stable --ruby --autolibs=enable --auto-dotfiles
+```
+
+Así pude instalar Ruby 2.0.0-p353, la versión especificada en el archivo `.ruby-version`.
+
+## Instalar tema
+
+Editar el archivo `alaveteli/config/general.yml` buscar el texto `THEME_URLS`, borrar el tema que hay (el que está por defecto) y agregar este repo, debería quedar así:
+
+```
+THEME_URLS:
+  - 'git://github.com/datauy/quesabes-theme.git'
+```
+
+Después desde dentro de la máquina virtual (previo `vagrant ssh`) ir al directorio de la aplicación (`/home/vagrant/alaveteli/alaveteli`) y ejecutar la tarea Rake para instalar temas:
+
+```
+bundle exec rake themes:install
+```
+
+Ahora con:
+
+```
+bundle exec rails s
+```
+
+Deberíamos ver el sitio en http://10.10.10.30:3000/ con el tema nuevo.
+
+## Importar la base de datos de producción
+
+### Crear dump de la base:
+Entrar con SSH al servidor y ejecutar:
+
+```
+pg_dump quesabes_production -U usuario_bd -W -h localhost -f ~/quesabes_dump
+```
+
+El nombre de usuario y el password están en el servidor en el archivo `/var/www/quesabes/config/database.yml`, obtenerlo de ahí.
+
+### Descargar el dump
+
+```scp usuario@servidor:/home/usuario/quesabes_dump /directorio/local```
+
+Para importarla al ambiente local:
+
+```psql alaveteli_production < quesabes_dump```
+
+Antes es posible que haya que hacer esto en la máquina virtual, no me acuerdo si con este comano en particular lo necesitaba pero por las dudas:
+
+```echo "localhost:5432:alaveteli_production:vagrant:vagrant" > ~/.pgpass```
