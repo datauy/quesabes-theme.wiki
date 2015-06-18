@@ -65,3 +65,15 @@ Para importarla al ambiente local:
 Antes es posible que haya que hacer esto en la máquina virtual, no me acuerdo si con este comano en particular lo necesitaba pero por las dudas:
 
 ```echo "localhost:5432:alaveteli_production:vagrant:vagrant" > ~/.pgpass```
+
+## Configuraciones
+
+### Blog
+
+Alaveteli depende en que se mantenga un blog aparte para la sección de "Noticias" .El archivo `config/general.yml` de tu instalación de Alaveteli tiene un apartado para agregar el feed del blog. En el caso de Qué Sabés:
+
+```
+BLOG_FEED: 'https://quesabes.wordpress.com/feed/'
+```
+
+Esto hace que Alaveteli importe directamente los blog posts al cargar el controller general.
