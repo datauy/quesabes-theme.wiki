@@ -77,3 +77,13 @@ BLOG_FEED: 'https://quesabes.wordpress.com/feed/'
 ```
 
 Esto hace que Alaveteli importe directamente los blog posts al cargar el controller general.
+
+### Importar organismos públicos
+
+Los organismos públicos se importan en el sistema mediante un archivo CSV. Se puede encontrar en el repo [quesabes-data](https://github.com/datauy/quesabes-data/blob/master/data/organismos_publicos.csv).
+
+Hay que descargarlo y ejecutar una tarea rake para importar los organismos al sistema:
+
+```bash
+vagrant@precise64:~/alaveteli$ bundle exec rake import:import_csv organismos_publicos.csv
+```
