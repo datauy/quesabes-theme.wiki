@@ -18,7 +18,27 @@ Teniendo Vagrant instalado, esperé que se instale y configure la máquina virtu
   bash -s stable --ruby --autolibs=enable --auto-dotfiles
 ```
 
-Así pude instalar Ruby 2.0.0-p353, la versión especificada en el archivo `.ruby-version`.
+Nos va a pedir que importemos las firmas gpg. Siguiendo las instrucciones de cómo importarlas, volvemos a ejecutar el comando. Probablemente haya que ejecutar también (la instalación nos va a avisar):
+
+```
+unset GEM_HOME
+```
+Después:
+```
+source /home/vagrant/.rvm/scripts/rvm
+```
+
+Ahora en el directorio del proyecto `/home/vagrant/alaveteli`, hacer:
+
+```
+cp .ruby-version{.example,}
+```
+
+Al entrar con RVM instalado, nos va a decir que no tenemos la versión de Ruby que usa el proyecto (`2.0.0-p353` al momento de escribir esto), así que lo instalamos:
+
+```
+rvm install ruby-2.0.0-p353
+```
 
 ## Instalar tema
 
