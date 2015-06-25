@@ -49,9 +49,13 @@ THEME_URLS:
   - 'git://github.com/datauy/quesabes-theme.git'
 ```
 
-Después desde dentro de la máquina virtual (previo `vagrant ssh`) ir al directorio de la aplicación (`/home/vagrant/alaveteli/alaveteli`) y ejecutar la tarea Rake para instalar temas:
+Después desde dentro de la máquina virtual (previo `vagrant ssh`) ir al directorio de la aplicación (`/home/vagrant/alaveteli/alaveteli`) y ejecutar:
 
-```
+```bash
+# Para actualizar los sub módulos en commonlib: 
+git submodule init
+git submodule update --recursive
+# Instalar el tema
 bundle exec rake themes:install
 ```
 
